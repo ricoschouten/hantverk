@@ -91,6 +91,16 @@
                 cp -R "$root/server/." "$data/"
               fi
 
+              ${pkgs.lib.optionalString pkgs.stdenv.isLinux ''
+                # Geyser's NetherNet (WebRTC) native library expects OpenSSL 3 and libgcc_s
+                # in system paths, which NixOS doesn't have.
+                export LD_LIBRARY_PATH="${
+                  pkgs.lib.makeLibraryPath [
+                    pkgs.openssl
+                    pkgs.stdenv.cc.cc.lib
+                  ]
+                }''${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
+              ''}
               if [ "$#" -eq 0 ]; then set -- -Xms4G -Xmx4G; fi
               exec ${pkgs.lib.getExe fabricServer} "$@"
             '';
