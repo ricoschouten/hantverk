@@ -22,6 +22,7 @@ Performance first. Every mod is pinned in `mods/`.
 | Krypton | both | Network stack optimizations |
 | Geyser | server | Lets Bedrock Edition clients join (UDP port 19132) |
 | Floodgate | server | Bedrock players join with their Xbox account, no Java account needed |
+| WorldEdit | both | In-game map editor (`//wand`, `//set`, `//copy`…); ops only; Bedrock-safe (no custom items) |
 | spark | both | Profiler: `/spark profiler` to find lag |
 | Fabric API, Cloth Config | both | Libraries |
 
